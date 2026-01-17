@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatima Mulla | BBA Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#12182b;
+      --accent:#1e90ff;
+      --text:#e6e6e6;
+      --muted:#9aa4bf;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:var(--bg);color:var(--text);scroll-behavior:smooth}
+    body {
+  font-size: 16.5px;
+}
+
+h1 { font-size: 3.6rem; }
+h2 { font-size: 2.6rem; }
+h3 { font-size: 1.4rem; }
+
+h4 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+p, li {
+  font-size: 1.02rem;
+}
+
+    section{padding:80px 8%}
+    h2{font-size:2.2rem;margin-bottom:30px;color:var(--accent)}
+    p{color:var(--muted);line-height:1.7}
+
+    /* HERO */
+    .hero{height:100vh;display:flex;align-items:center;justify-content:space-between;gap:40px}
+    .hero-text h1{font-size:3.2rem}
+    .hero-text span{color:var(--accent)}
+    .hero-text p{max-width:520px;margin:20px 0}
+    .btn{display:inline-block;padding:12px 28px;border-radius:30px;background:var(--accent);color:#fff;text-decoration:none;transition:.3s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(30,144,255,.4)}
+
+    /* CARD */
+    .card {
+  background: linear-gradient(180deg, #12182b, #0f1526);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+    .card:hover{transform:translateY(-8px)}
+
+    /* GRID */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+
+    /* SKILLS */
+    .skill{margin-bottom:15px}
+    .skill span{font-size:.9rem}
+    .bar{height:8px;background:#1b2340;border-radius:20px;overflow:hidden;margin-top:6px}
+    .fill{height:100%;background:linear-gradient(90deg,var(--accent),#4facfe)}
+
+    /* TIMELINE */
+    .timeline{border-left:2px solid var(--accent);padding-left:25px}
+    .timeline-item{margin-bottom:25px}
+
+    /* FOOTER */
+    footer{text-align:center;padding:40px;color:var(--muted)}
+    .social a{color:var(--accent);margin:0 10px;font-size:1.4rem;transition:.3s}
+    .social a:hover{color:#4facfe}
+
+    /* ANIMATIONS */
+    .reveal{opacity:0;transform:translateY(40px);transition:1s}
+    .reveal.active{opacity:1;transform:none}
+
+    @media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    height: auto;
+  }
+
+  .hero-text h1 {
+    font-size: 2.4rem;
+  }
+
+  section {
+  padding: 90px 8%;
+}
+}
+
+.timeline-item {
+  margin-bottom: 2rem;
+}
+
+.institute {
+  color: #bfc7d5;
+  font-size: 0.95rem;
+  margin: 0.2rem 0;
+}
+
+.details {
+  font-size: 0.9rem;
+  color: #9aa4b2;
+}
+
+.score {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.score b {
+  color: #4da3ff;
+}
+
+.badge {
+  margin-left: 10px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  background: rgba(77, 163, 255, 0.15);
+  color: #4da3ff;
+  border-radius: 12px;
+}
+
+.score-blue b {
+  color: #4da3ff;   /* same blue as 10th & 12th */
+}
+
+.project-desc {
+  font-size: 0.95rem;
+  color: #c6cfdd;
+  margin-bottom: 0.8rem;
+}
+
+.project-points {
+  padding-left: 1.2rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  color: #aeb8c8;
+}
+
+.project-points li {
+  margin-bottom: 6px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0.8rem;
+}
+
+.project-tags span {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(77, 163, 255, 0.15);
+  color: #4da3ff;
+}
+
+.project-link {
+  font-size: 0.85rem;
+  color: #4da3ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.skill-pills span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border-radius: 20px;
+  background: rgba(30,144,255,0.15);
+  color: #dbe7ff;
+}
+
+.skill-pills i {
+  color: var(--accent);
+}
+
+.project-link.btn {
+  margin-top: 10px;
+  display: inline-block;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text reveal">
+    <h1>Fatima <span>Mulla</span></h1>
+    <h3>BBA Student | Aspiring Entrepreneur</h3>
+    <p>Creative, analytical and business‑oriented BBA student with a strong entrepreneurial mindset. Passionate about building ideas, understanding people, and creating meaningful business impact.</p>
+    <a href="https://drive.google.com/file/d/1EPIrqbU36KnlpehNqapqnb8RNGNcWUz7/view?usp=sharing" class="btn" target="_blank">Download CV</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <h2 class="reveal">About Me</h2>
+  <div class="card reveal">
+    <p>I am a Semester‑2 BBA student at <b>Vanita Vishram Women's University</b>. I learn best through self‑study, observation, and real‑world exposure. With hands‑on experience in my family business, I have developed strong communication, sales, and decision‑making skills. My long‑term goal is to build and scale my own business ventures.</p>
+    <p>I am highly curious and analytical BBA student with a relentless, focused mindset. I learn best by self-study and teaching concepts to others, which strengthens both my understanding and my communication skills. I thrive in collaborative environments with open-minded individuals, where I can lead, problem-solve, and engage in thoughtful discussion.</p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section>
+  <h2 class="reveal">Experience</h2>
+  <div class="card reveal">
+    <h4>Sales Assistant – Family Stationery Business</h4>
+    <p>2018 – Present</p>
+    <ul>
+      <li>Managed daily sales, billing, and customer service</li>
+      <li>Handled cash & UPI transactions and inventory</li>
+      <li>Improved store layout and introduced new product lines</li>
+      <li>Enhanced customer experience and repeat sales</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section>
+  <h2 class="reveal">Education</h2>
+  <div class="timeline reveal">
+
+    <div class="timeline-item">
+      <h4>Bachelor of Business Administration (BBA)</h4>
+      <p class="institute">Vanita Vishram Women's University</p>
+      <p class="details">
+        <span>2025 – Present</span> |
+        <span class="score-blue">SGPA (Sem 1): <b>8.75</b></span>
+      </p>
+
+    </div>
+
+    <div class="timeline-item">
+      <h4>Higher Secondary (12th)</h4>
+      <p class="institute">
+        Haji A.M. Motala English Medium High School, Kosamba.
+      </p>
+      <p class="details">
+        <span>Commerce Stream</span> |
+        <span>2023 – 2025</span>
+      </p>
+      <p class="score">
+        Score: <b>83.67 PR</b>
+        <span class="badge">Topper of the School</span>
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h4>Secondary School (10th)</h4>
+      <p class="institute">
+        Haji A.M. Motala English Medium High School, Kosamba.
+      </p>
+      <p class="details">
+        <span>2021 – 2023</span>
+      </p>
+      <p class="score">
+        Score: <b>90.59 PR</b>
+        
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+  <h2 class="reveal">Projects</h2>
+
+  <div class="grid">
+    <div class="card reveal">
+
+      <h4>boAt Planning Process – Case Study</h4>
+
+      <p class="project-desc">
+        A business planning and strategy analysis case study on boAt Lifestyle,
+        focusing on goal setting, execution flow, and team collaboration.
+      </p>
+
+      <ul class="project-points">
+        <li>Created complete written content including objectives and the full planning process.</li>
+        <li>Designed visual elements such as objective icons, founder portraits, and layout structure.</li>
+        <li>Worked in a roll-number–assigned team, coordinating remotely and finalizing together.</li>
+        <li>Contributed to smooth execution despite team members being unfamiliar initially.</li>
+      </ul>
+
+      <div class="project-tags">
+        <span>Content Writing</span>
+        <span>Business Strategy</span>
+        <span>Teamwork</span>
+        <span>Design Thinking</span>
+      </div>
+
+      <a href="https://lnkd.in/gfmM_mez" class="project-link btn" target="_blank">
+        View Project →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <h2 class="reveal">Skills</h2>
+
+  <div class="grid reveal">
+
+    <!-- LEFT: Core Strength Bars -->
+    <div class="card">
+      <h4>Core Strengths</h4>
+
+      <div class="skill">
+        <span>Communication</span>
+        <div class="bar"><div class="fill" style="width:90%"></div></div>
+      </div>
+
+      <div class="skill">
+        <span>Leadership</span>
+        <div class="bar"><div class="fill" style="width:85%"></div></div>
+      </div>
+
+      <div class="skill">
+        <span>Sales & Customer Handling</span>
+        <div class="bar"><div class="fill" style="width:88%"></div></div>
+      </div>
+
+      <div class="skill">
+        <span>Decision Making</span>
+        <div class="bar"><div class="fill" style="width:82%"></div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Skill Pills -->
+    <div class="card">
+      <h4>Professional Skills</h4>
+
+      <div class="skill-pills">
+        <span><i class="fa-solid fa-people-group"></i> Teamwork</span>
+        <span><i class="fa-solid fa-lightbulb"></i> Problem Solving</span>
+        <span><i class="fa-solid fa-chart-line"></i> Business Analysis</span>
+        <span><i class="fa-solid fa-pen-nib"></i> Content Writing</span>
+        <span><i class="fa-solid fa-store"></i> Retail Operations</span>
+        <span><i class="fa-solid fa-brain"></i> Strategic Thinking</span>
+        <span><i class="fa-solid fa-arrows-spin"></i> Adaptability</span>
+        <span><i class="fa-solid fa-comments"></i> Customer Psychology</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section>
+  <h2 class="reveal">Connect</h2>
+  <div class="social reveal">
+    <a href="https://www.linkedin.com/in/fatima-m-51b11438a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin"></i></a>
+    <a href="https://medium.com/@OliviaReed." target="_blank"><i class="fab fa-medium"></i></a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Fatima Mulla | Business Portfolio
+</footer>
+
+<script>
+  const reveals=document.querySelectorAll('.reveal');
+  window.addEventListener('scroll',()=>{
+    reveals.forEach(r=>{
+      const top=r.getBoundingClientRect().top;
+      if(top<window.innerHeight-100) r.classList.add('active');
+    })
+  })
+</script>
+
+</body>
+</html>
